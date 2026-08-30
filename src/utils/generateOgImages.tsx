@@ -1,26 +1,36 @@
 import satori, { type SatoriOptions } from "satori";
 import { Resvg } from "@resvg/resvg-js";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { type CollectionEntry } from "astro:content";
 import postOgImage from "./og-templates/post";
 import siteOgImage from "./og-templates/site";
 
-const fetchFonts = async () => {
-  // Regular Font
-  const fontFileRegular = await fetch(
-    "https://www.1001fonts.com/download/font/ibm-plex-mono.regular.ttf"
-  );
-  const fontRegular: ArrayBuffer = await fontFileRegular.arrayBuffer();
+const fontDir = path.join(process.cwd(), "public", "fonts", "comic-mono");
 
-  // Bold Font
-  const fontFileBold = await fetch(
-    "https://www.1001fonts.com/download/font/ibm-plex-mono.bold.ttf"
-  );
-  const fontBold: ArrayBuffer = await fontFileBold.arrayBuffer();
-
-  return { fontRegular, fontBold };
+const loadLocalFont = async (file: string) => {
+  const buffer = await readFile(path.join(fontDir, file));
+  return buffer.buffer.slice(
+    buffer.byteOffset,
+    buffer.byteOffset + buffer.byteLength
+  ) as ArrayBuffer;
 };
 
-const { fontRegular, fontBold } = await fetchFonts();
+// Comic Mono is the site's own font. IBM Plex Mono is loaded alongside it so
+// satori has something to fall back to for glyphs Comic Mono doesn't cover.
+const fetchFallbackFont = async (variant: "regular" | "bold") => {
+  const res = await fetch(
+    `https://www.1001fonts.com/download/font/ibm-plex-mono.${variant}.ttf`
+  );
+  return res.arrayBuffer();
+};
+
+const [comicRegular, comicBold, plexRegular, plexBold] = await Promise.all([
+  loadLocalFont("ComicMono.ttf"),
+  loadLocalFont("ComicMono-Bold.ttf"),
+  fetchFallbackFont("regular"),
+  fetchFallbackFont("bold"),
+]);
 
 const options: SatoriOptions = {
   width: 1200,
@@ -28,15 +38,27 @@ const options: SatoriOptions = {
   embedFont: true,
   fonts: [
     {
+      name: "Comic Mono",
+      data: comicRegular,
+      weight: 400,
+      style: "normal",
+    },
+    {
+      name: "Comic Mono",
+      data: comicBold,
+      weight: 700,
+      style: "normal",
+    },
+    {
       name: "IBM Plex Mono",
-      data: fontRegular,
+      data: plexRegular,
       weight: 400,
       style: "normal",
     },
     {
       name: "IBM Plex Mono",
-      data: fontBold,
-      weight: 600,
+      data: plexBold,
+      weight: 700,
       style: "normal",
     },
   ],

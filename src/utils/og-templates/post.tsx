@@ -1,95 +1,118 @@
-import { SITE } from "@config";
 import type { CollectionEntry } from "astro:content";
+import { COLORS, FONT_STACK, titleFontSize } from "./theme";
 
 export default (post: CollectionEntry<"blog">) => {
+  const { title, pubDatetime, tags } = post.data;
+
+  const date = pubDatetime.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+
   return (
     <div
       style={{
-        background: "#fefbfb",
+        background: COLORS.fill,
+        color: COLORS.base,
+        fontFamily: FONT_STACK,
         width: "100%",
         height: "100%",
         display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
       }}
     >
+      {/* accent rail, echoing the site's yellow */}
       <div
         style={{
-          position: "absolute",
-          top: "-1px",
-          right: "-1px",
-          border: "4px solid #000",
-          background: "#ecebeb",
-          opacity: "0.9",
-          borderRadius: "4px",
           display: "flex",
-          justifyContent: "center",
-          margin: "2.5rem",
-          width: "88%",
-          height: "80%",
+          width: "16px",
+          height: "100%",
+          background: COLORS.accent,
         }}
       />
 
       <div
         style={{
-          border: "4px solid #000",
-          background: "#fefbfb",
-          borderRadius: "4px",
           display: "flex",
-          justifyContent: "center",
-          margin: "2rem",
-          width: "88%",
-          height: "80%",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          padding: "64px 72px",
+          width: "100%",
+          height: "100%",
         }}
       >
+        {/* ===== top meta row ===== */}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            width: "100%",
+            fontSize: 26,
+            color: COLORS.muted,
+          }}
+        >
+          <span>{date}</span>
+          <div style={{ display: "flex", gap: "18px" }}>
+            {tags.slice(0, 3).map(tag => (
+              <span key={tag} style={{ color: COLORS.border }}>
+                #{tag}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* ===== title + wordmark ===== */}
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            justifyContent: "space-between",
-            margin: "20px",
-            width: "90%",
-            height: "90%",
+            justifyContent: "center",
+            flexGrow: 1,
+            paddingTop: "24px",
+            paddingBottom: "24px",
+            overflow: "hidden",
           }}
         >
           <p
             style={{
-              fontSize: 72,
-              fontWeight: "bold",
-              maxHeight: "84%",
+              fontSize: titleFontSize(title),
+              fontWeight: 700,
+              color: COLORS.accent,
+              lineHeight: 1.15,
+              margin: 0,
+              maxHeight: "340px",
               overflow: "hidden",
             }}
           >
-            {post.data.title}
+            {title}
           </p>
-          <div
+          <p
             style={{
               display: "flex",
-              justifyContent: "space-between",
-              width: "100%",
-              marginBottom: "8px",
-              fontSize: 28,
+              fontSize: 30,
+              color: COLORS.base,
+              marginTop: "28px",
+              marginBottom: 0,
+              paddingBottom: "6px",
+              borderBottom: `2px dashed ${COLORS.border}`,
+              alignSelf: "flex-start",
             }}
           >
-            {/* <span>
-              by{" "}
-              <span
-                style={{
-                  color: "transparent",
-                }}
-              >
-                "
-              </span>
-              <span style={{ overflow: "hidden", fontWeight: "bold" }}>
-                {post.data.author}
-              </span>
-            </span> */}
-
-            <span style={{ overflow: "hidden", fontWeight: "bold" }}>
-              parkalex.dev
-            </span>
-          </div>
+            parkalex.dev
+          </p>
         </div>
+
+        {/* ===== bottom rule ===== */}
+        <div
+          style={{
+            display: "flex",
+            width: "100%",
+            height: "2px",
+            background: COLORS.card,
+          }}
+        />
       </div>
     </div>
   );

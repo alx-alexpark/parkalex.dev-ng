@@ -1,86 +1,92 @@
 import { SITE } from "@config";
+import { COLORS, FONT_STACK } from "./theme";
 
 export default () => {
   return (
     <div
       style={{
-        background: "#fefbfb",
+        background: COLORS.fill,
+        color: COLORS.base,
+        fontFamily: FONT_STACK,
         width: "100%",
         height: "100%",
         display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
       }}
     >
+      {/* accent rail, echoing the site's yellow */}
       <div
         style={{
-          position: "absolute",
-          top: "-1px",
-          right: "-1px",
-          border: "4px solid #000",
-          background: "#ecebeb",
-          opacity: "0.9",
-          borderRadius: "4px",
           display: "flex",
-          justifyContent: "center",
-          margin: "2.5rem",
-          width: "88%",
-          height: "80%",
+          width: "16px",
+          height: "100%",
+          background: COLORS.accent,
         }}
       />
 
       <div
         style={{
-          border: "4px solid #000",
-          background: "#fefbfb",
-          borderRadius: "4px",
           display: "flex",
-          justifyContent: "center",
-          margin: "2rem",
-          width: "88%",
-          height: "80%",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          padding: "64px 72px",
+          width: "100%",
+          height: "100%",
         }}
       >
         <div
           style={{
             display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-            margin: "20px",
-            width: "90%",
-            height: "90%",
+            fontSize: 26,
+            color: COLORS.muted,
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              alignItems: "center",
-              height: "90%",
-              maxHeight: "90%",
-              overflow: "hidden",
-              textAlign: "center",
-            }}
-          >
-            <p style={{ fontSize: 72, fontWeight: "bold" }}>{SITE.title}</p>
-            <p style={{ fontSize: 28 }}>{SITE.desc}</p>
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "flex-end",
-              width: "100%",
-              marginBottom: "8px",
-              fontSize: 28,
-            }}
-          >
-            <span style={{ overflow: "hidden", fontWeight: "bold" }}>
-              {new URL(SITE.website).hostname}
-            </span>
-          </div>
+          ~/
         </div>
+
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            flexGrow: 1,
+            overflow: "hidden",
+          }}
+        >
+          <p
+            style={{
+              fontSize: 96,
+              fontWeight: 700,
+              color: COLORS.heading,
+              lineHeight: 1.15,
+              margin: 0,
+            }}
+          >
+            {SITE.title}
+          </p>
+          <p
+            style={{
+              display: "flex",
+              fontSize: 30,
+              color: COLORS.base,
+              marginTop: "28px",
+              marginBottom: 0,
+              paddingBottom: "6px",
+              borderBottom: `2px dashed ${COLORS.border}`,
+              alignSelf: "flex-start",
+            }}
+          >
+            {new URL(SITE.website).hostname}
+          </p>
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            width: "100%",
+            height: "2px",
+            background: COLORS.card,
+          }}
+        />
       </div>
     </div>
   );
