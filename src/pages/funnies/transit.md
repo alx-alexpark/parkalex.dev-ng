@@ -15,14 +15,28 @@ title: "Transit Systems I've Been On"
 
 **Green Mountain Transit (GMT)** (Burlington, VT)
 
-**London Victoria Line (techically)** (London, UK)
+**London Underground (All Lines)** (London, UK)
 
 **MBTA** (Boston, MA)
 
 **Long Island Railroad (LIRR)** (Long Island, NY)
+
+**Metro North** (NY/CT)
 
 **MTA New York City Transit** (New York, NY)
 
 **NJ Transit** (NJ)
 
 **Austin Capital Metro** (Austin, TX)
+
+**Shenzhen Metro** (Shenzhen, China)
+
+**Singapore MRT** (Singapore)
+
+**CT Transit** (CT)
+
+**Prague Integrated Transport** (Prague, Czech Republic)
+
+**Wiener Linien** (Vienna, Austria)
+
+**Hong Kong MTR** (HK)
