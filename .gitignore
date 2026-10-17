@@ -34,3 +34,6 @@ pnpm-debug.log*
 !.yarn/sdks
 !.yarn/versions
 .pnp.*
+
+# scratch files
+tmp/

@@ -1,0 +1,63 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import { SITE } from "@config";
+import Layout from "@layouts/Layout.astro";
+import Header from "@components/Header.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import Footer from "@components/Footer.astro";
+
+const projects = (await getCollection("projects", ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<Layout title={`Projects | ${SITE.title}`}>
+  <Header activeNav="projects" />
+  <Breadcrumbs />
+  <main id="main-content">
+    <section>
+      <h1 class="my-4 text-2xl tracking-wider sm:text-3xl">Projects</h1>
+      <ul class="mb-28 grid grid-cols-1 gap-6 sm:grid-cols-2">
+        {
+          projects.map(({ slug, data }) => (
+            <li>
+              <a href={`/projects/${slug}`} class="project-card group">
+                <div class="aspect-[4/3] overflow-hidden bg-skin-card">
+                  {data.image ? (
+                    <Image
+                      src={data.image}
+                      alt={data.imageAlt ?? data.title}
+                      width={640}
+                      class:list={[
+                        "h-full w-full transition-transform duration-300 group-hover:scale-105",
+                        data.imageFit === "contain" ? "object-contain" : "object-cover",
+                      ]}
+                    />
+                  ) : (
+                    <div class="flex h-full items-center justify-center p-6 text-center text-xl font-bold opacity-60">
+                      {data.title}
+                    </div>
+                  )}
+                </div>
+                <div class="p-4">
+                  <h2 class="text-lg font-semibold group-hover:text-skin-accent">
+                    {data.title}
+                  </h2>
+                  <p class="mt-1 text-sm opacity-80">{data.description}</p>
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .project-card {
+    @apply block h-full overflow-hidden rounded-lg border-2 border-skin-line
+    transition-colors hover:border-skin-accent;
+  }
+</style>

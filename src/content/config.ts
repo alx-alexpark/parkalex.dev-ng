@@ -23,4 +23,31 @@ const blog = defineCollection({
     }),
 });
 
-export const collections = { blog };
+const projects = defineCollection({
+  type: "content",
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      image: image().optional(),
+      imageAlt: z.string().optional(),
+      imageFit: z.enum(["cover", "contain"]).default("cover"),
+      link: z.string().url().optional(),
+      github: z
+        .string()
+        .regex(/^[\w.-]+\/[\w.-]+$/, "Use the form owner/repo")
+        .optional(),
+      // KiCad files in the github repo, opened in KiCanvas
+      kicad: z
+        .object({
+          ref: z.string().default("main"),
+          schematic: z.string().optional(),
+          pcb: z.string().optional(),
+        })
+        .optional(),
+      order: z.number().default(0),
+      draft: z.boolean().optional(),
+    }),
+});
+
+export const collections = { blog, projects };
