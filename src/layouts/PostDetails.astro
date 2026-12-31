@@ -31,7 +31,7 @@ const ogUrl = new URL(
   ogImage={ogUrl}
   canonicalURL={canonicalURL}
 >
-  <Header />
+  <Header activeNav="posts" />
   <div class="mx-auto flex w-full max-w-3xl justify-start px-2">
     <button
       class="focus-outline mb-2 mt-8 flex hover:opacity-75"
@@ -52,7 +52,18 @@ const ogUrl = new URL(
     </article>
 
     <div class="tags-container">
-      Tags: <code>[{tags.map((tag, i) => <><a href={`/tags/${slugifyStr(tag)}`} class="tag-link">{slugifyStr(tag)}</a>{i < tags.length - 1 ? ", " : ""}</>)}]</code>
+      Tags: <code
+        >[{
+          tags.map((tag, i) => (
+            <>
+              <a href={`/tags/${slugifyStr(tag)}`} class="tag-link">
+                {slugifyStr(tag)}
+              </a>
+              {i < tags.length - 1 ? ", " : ""}
+            </>
+          ))
+        }]</code
+      >
     </div>
   </main>
   <Footer />

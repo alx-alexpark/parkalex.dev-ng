@@ -14,19 +14,43 @@ import { SOCIALS } from "@config";
 const posts = await getCollection("blog");
 
 const sortedPosts = getSortedPosts(posts);
-const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 
 const socialCount = SOCIALS.filter(social => social.active).length;
 
 // Import all 88x31 images dynamically
-const images = Object.entries(import.meta.glob('../assets/images/88x31/*.{png,jpg,jpeg,gif,svg}', {eager: true, as: 'url'}));
+const images = Object.entries<string>(
+  import.meta.glob("../assets/images/88x31/*.{png,jpg,jpeg,gif,svg}", {
+    eager: true,
+    as: "url",
+  })
+);
+
+const buttonAlts: Record<string, string> = {
+  "emulate.gif": "Emulate now!",
+  "eyes.gif": "Best viewed with eyes",
+  "freespeechforever.gif": "Free speech forever!",
+  "grapheneos.png": "GrapheneOS",
+  "hc.png": "Hack Club",
+  "internetprivacy.gif": "Internet privacy now!",
+  "nixos.gif": "Powered by NixOS",
+  "pride.png": "Progress pride flag",
+  "privacyhumanright.gif": "Privacy is a human right",
+  "privacynow.gif": "Privacy now!",
+  "proxmox.gif": "Proxmox",
+  "righttorepair.gif": "I support right to repair",
+  "sirenEmoji.png": "Siren Emoji",
+  "train.gif": "A train",
+};
 ---
 
-<Layout>
+<Layout
+  description="Alex Park is an electrical engineering student who designs PCBs, organizes hackathons, and runs a homelab. Projects, blog posts, and photos."
+>
   <Header />
   <main id="main-content">
     <section id="hero">
-      <h1 class="mr-2" style={{color: "rgb(92, 200, 255)"}}>Alex's Website
+      <h1 class="mr-2" style={{ color: "rgb(92, 200, 255)" }}>
+        Alex's Website
       </h1>
       <a
         target="_blank"
@@ -45,7 +69,11 @@ const images = Object.entries(import.meta.glob('../assets/images/88x31/*.{png,jp
       </a>
 
       <p>
-        Hi there!! I'm Alex, a college student studying electrical engineering! I like designing PCBs, organizing Hackathons, and building my own infrastructure. I care deeply about privacy and security, so I'm a big fan of open source software and selfhosting. Feel free to explore my website and blog!
+        Hi there!! I'm Alex, a college student studying electrical engineering!
+        I like designing PCBs, organizing Hackathons, and building my own
+        infrastructure. I care deeply about privacy and security, so I'm a big
+        fan of open source software and selfhosting. Feel free to explore my
+        website and blog!
       </p>
       <p style="padding-top: 10px;">
         The current time for me is: <span id="current-time">--:--:--</span>
@@ -58,9 +86,7 @@ const images = Object.entries(import.meta.glob('../assets/images/88x31/*.{png,jp
           </div>
         )
       }
-      <p>
-        Things I like working with
-      </p>
+      <p>Things I like working with</p>
       <ul>
         <li>- React/NextJS</li>
         <li>- KiCad</li>
@@ -70,50 +96,39 @@ const images = Object.entries(import.meta.glob('../assets/images/88x31/*.{png,jp
         <li>- Linux - NixOS, Debian, Arch</li>
         <li>- (Circuit)Python, Java, Typescript, and Rust</li>
       </ul>
-      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px;">
-        {images.map(([path, url]) => (
-          <img src={url} alt={path.split('/').pop()} width="88" height="31" style="image-rendering: pixelated; background: #fff;" />
-        ))}
+      <div
+        style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px;"
+      >
+        {
+          images.map(([path, url]) => (
+            <img
+              src={url}
+              alt={buttonAlts[path.split("/").pop() ?? ""] ?? ""}
+              width="88"
+              height="31"
+              style="image-rendering: pixelated; background: #fff;"
+            />
+          ))
+        }
       </div>
     </section>
 
     <Hr />
 
-    <!-- {
-      featuredPosts.length > 0 && (
-        <>
-          <section id="featured">
-            <h2>Featured</h2>
-            <ul>
-              {featuredPosts.map(({ data }) => (
+    <section id="recent-posts">
+      <h2>Blog</h2>
+      <ul>
+        {
+          sortedPosts.map(
+            ({ data }, index) =>
+              index < 4 && (
                 <Card
                   href={`/posts/${slugify(data)}`}
                   frontmatter={data}
                   secHeading={false}
                 />
-              ))}
-            </ul>
-          </section>
-          <Hr />
-        </>
-      )
-    } -->
-
-    <section id="recent-posts">
-      <h2>Blog</h2>
-      <ul>
-        {
-          sortedPosts
-            .map(
-              ({ data }, index) =>
-                index < 4 && (
-                  <Card
-                    href={`/posts/${slugify(data)}`}
-                    frontmatter={data}
-                    secHeading={false}
-                  />
-                )
-            )
+              )
+          )
         }
       </ul>
       <div class="all-posts-btn-wrapper">
@@ -135,15 +150,14 @@ const images = Object.entries(import.meta.glob('../assets/images/88x31/*.{png,jp
 <script>
   function updateClock() {
     const now = new Date();
-    const options: Intl.DateTimeFormatOptions = {
-      timeZone: 'America/New_York',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false
-    };
-    const timeString = now.toLocaleTimeString('en-US', options);
-    const timeElement = document.getElementById('current-time');
+    const timeString = now.toLocaleTimeString("en-US", {
+      timeZone: "America/New_York",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    });
+    const timeElement = document.getElementById("current-time");
     if (timeElement) {
       timeElement.textContent = timeString;
     }
@@ -185,12 +199,10 @@ const images = Object.entries(import.meta.glob('../assets/images/88x31/*.{png,jp
     @apply mb-1 mr-2 whitespace-nowrap sm:mb-0;
   }
 
-  /* ===== Featured & Recent Posts Sections ===== */
-  #featured,
+  /* ===== Recent Posts Section ===== */
   #recent-posts {
     @apply pb-6 pt-12;
   }
-  #featured h2,
   #recent-posts h2 {
     @apply text-2xl font-semibold tracking-wide;
   }

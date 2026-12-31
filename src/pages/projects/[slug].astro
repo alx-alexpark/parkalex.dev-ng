@@ -1,6 +1,6 @@
 ---
 import { type CollectionEntry, getCollection } from "astro:content";
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import { SITE } from "@config";
 import Layout from "@layouts/Layout.astro";
 import Header from "@components/Header.astro";
@@ -32,18 +32,21 @@ if (github && kicad?.schematic)
   kicadLinks.push({ label: "Schematic", path: kicad.schematic });
 if (github && kicad?.pcb) kicadLinks.push({ label: "PCB", path: kicad.pcb });
 const { Content } = await project.render();
+
+const ogImage =
+  image && (await getImage({ src: image, width: 1200, format: "jpg" }));
 ---
 
 <Layout
   title={`${title} | ${SITE.title}`}
   description={description}
-  ogImage={image?.src}
+  ogImage={ogImage?.src}
 >
   <Header activeNav="projects" />
   <Breadcrumbs />
   <main id="main-content">
     <section class="mb-28">
-      <h1 class="my-4 text-2xl font-semibold text-skin-accent sm:text-3xl">
+      <h1 class="mb-4 text-2xl font-semibold text-skin-accent sm:text-3xl">
         {title}
       </h1>
       <p class="opacity-80">{description}</p>
@@ -63,6 +66,9 @@ const { Content } = await project.render();
           <Image
             src={image}
             alt={imageAlt ?? title}
+            width={1472}
+            widths={[480, 736, 1472]}
+            sizes="(min-width: 768px) 736px, calc(100vw - 2rem)"
             class="mt-6 w-full rounded-lg border-2 border-skin-line"
           />
         )

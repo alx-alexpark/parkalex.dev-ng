@@ -1,6 +1,7 @@
 ---
 layout: ../layouts/ContactLayout.astro
 title: "Contact"
+description: "How to reach Alex Park by email, SimpleX, or Signal, plus PGP and SSH keys."
 ---
 
 If you wish to contact me, I prefer that you contact me using strong encryption.

@@ -16,7 +16,7 @@ That being said, this is my personal, opinionated guide to modern OPSEC. This po
 
 ## Don't give your real name or email to websites
 
-Something simple that most people overlook is that most websites you sign up for don't have a a reason to have your real name or email. Make up a fake name or just smash your keyboard for a few seconds. And obviously, don't do this on websites where giving a false name could get you in legal trouble.
+Something simple that most people overlook is that most websites you sign up for don't have a reason to have your real name or email. Make up a fake name or just smash your keyboard for a few seconds. And obviously, don't do this on websites where giving a false name could get you in legal trouble.
 
 It's also wise to use email aliases so advertisers can't use your email to link your activity across different services. [Simplelogin](https://simplelogin.io/) is a good way to create one-time email addresses for each website you sign up for. It's open-source and I'd recommend hosting it yourself if you have the time and knowledge.
 
@@ -42,11 +42,11 @@ You can also use a program like [Cryptomator](https://github.com/cryptomator/cry
 
 If you have the infrastructure and time to do so, consider selfhosting things you would usually use cloud services for. You don't have to trust your files with a cloud provider if you setup a storage server in your house.
 
-This tip might be one be the single most important one, given how much society as a whole relies on 3rd party internet services.
+This tip might be the single most important one, given how much society as a whole relies on 3rd party internet services.
 
 ## Use a password manager and Yubikeys/passkeys
 
-Everyone should be using a password manager by now. Passwords get leaked in data breaches pretty much every day, so if you're reusing passwords across different websites, it's only a matter of time until you get hacked. By using a password manager, you'll be able to generate random passwords for each site and not need to worry about remembering them. My personal recommendations for a password manager are [Bitwarden](https://bitwarden.com/) (free/open source) or [1Password](https://1password.com/) (paid/propietary).
+Everyone should be using a password manager by now. Passwords get leaked in data breaches pretty much every day, so if you're reusing passwords across different websites, it's only a matter of time until you get hacked. By using a password manager, you'll be able to generate random passwords for each site and not need to worry about remembering them. My personal recommendations for a password manager are [Bitwarden](https://bitwarden.com/) (free/open source) or [1Password](https://1password.com/) (paid/proprietary).
 
 It's also good to use a Yubikey or passkey for 2FA whenever possible, as it's the undoubtedly the most secure 2FA method. (I personally LOVE Yubikeys and I would recommend them to everyone)
 

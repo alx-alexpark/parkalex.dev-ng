@@ -7,7 +7,7 @@ draft: false
 tags:
   - cybersecurity
   - linux
-description: I forgot my yubikey to unlock my computer, but I still found a way in, making me quesstion the security considerstions of NixOS systems.
+description: I forgot my yubikey to unlock my computer, but I still found a way in, making me question the security considerations of NixOS systems.
 ---
 
 # Backstory
@@ -18,8 +18,8 @@ I really wanted to be able to get into my computer, and ended up exploiting a se
 # How I did it
 
 On my laptop, you need both a u2f (Universal 2nd Factor) token and a password to login. However, I only implemented this in a later NixOS generation, and my earlier generations didn't have this security measure.
-For those of you who don't know how NixOS works, you can rollback system upgrades and configuation changes, with each change stored in a "generation".
-In my case, I was able to boot up a older generation from months ago, and from there modify my system configuration to temporarily disable requiring u2f to login.
+For those of you who don't know how NixOS works, you can rollback system upgrades and configuration changes, with each change stored in a "generation".
+In my case, I was able to boot up an older generation from months ago, and from there modify my system configuration to temporarily disable requiring u2f to login.
 
 # Is this really that big of a deal?
 

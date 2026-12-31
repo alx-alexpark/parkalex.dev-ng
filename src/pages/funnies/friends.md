@@ -1,6 +1,7 @@
 ---
-layout: ../../layouts/GenericMDPageLayout.astro
+layout: ../../layouts/FunStuffLayout.astro
 title: "My Friends' Websites!"
+description: "Links to my friends' personal websites."
 ---
 
 These are my friends' websites. Have fun visiting them all!
@@ -12,8 +13,6 @@ _Note: these are in no particular order_
 [sfernandez.dev](https://sfernandez.dev/)
 
 [eeriergosling.dev](https://eeriergosling.dev)
-
-[k0dy.xyz](https://k0dy.xyz)
 
 [cyrilsli.github.io](https://cyrilsli.github.io/)
 
@@ -28,8 +27,6 @@ _Note: these are in no particular order_
 [phaedras.space](https://phaedras.space/)
 
 [radioblahaj.com](https://radioblahaj.com/)
-
-[www.aileenr.net](https://www.aileenr.net/)
 
 [3kh0.net](https://3kh0.net/)
 
@@ -56,5 +53,3 @@ _Note: these are in no particular order_
 [saahild.com](https://saahild.com/)
 
 [astracelestine.nekoweb.org](https://astracelestine.nekoweb.org/)
-
-[andrewb.xyz](https://andrewb.xyz/)

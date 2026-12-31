@@ -6,10 +6,17 @@ import { type CollectionEntry } from "astro:content";
 import postOgImage from "./og-templates/post";
 import siteOgImage from "./og-templates/site";
 
-const fontDir = path.join(process.cwd(), "public", "fonts", "comic-mono");
+const comicMonoDir = path.join(process.cwd(), "public", "fonts", "comic-mono");
+const plexMonoDir = path.join(
+  process.cwd(),
+  "src",
+  "assets",
+  "fonts",
+  "ibm-plex-mono"
+);
 
-const loadLocalFont = async (file: string) => {
-  const buffer = await readFile(path.join(fontDir, file));
+const loadFont = async (dir: string, file: string) => {
+  const buffer = await readFile(path.join(dir, file));
   return buffer.buffer.slice(
     buffer.byteOffset,
     buffer.byteOffset + buffer.byteLength
@@ -18,18 +25,11 @@ const loadLocalFont = async (file: string) => {
 
 // Comic Mono is the site's own font. IBM Plex Mono is loaded alongside it so
 // satori has something to fall back to for glyphs Comic Mono doesn't cover.
-const fetchFallbackFont = async (variant: "regular" | "bold") => {
-  const res = await fetch(
-    `https://www.1001fonts.com/download/font/ibm-plex-mono.${variant}.ttf`
-  );
-  return res.arrayBuffer();
-};
-
 const [comicRegular, comicBold, plexRegular, plexBold] = await Promise.all([
-  loadLocalFont("ComicMono.ttf"),
-  loadLocalFont("ComicMono-Bold.ttf"),
-  fetchFallbackFont("regular"),
-  fetchFallbackFont("bold"),
+  loadFont(comicMonoDir, "ComicMono.ttf"),
+  loadFont(comicMonoDir, "ComicMono-Bold.ttf"),
+  loadFont(plexMonoDir, "IBMPlexMono-Regular.ttf"),
+  loadFont(plexMonoDir, "IBMPlexMono-Bold.ttf"),
 ]);
 
 const options: SatoriOptions = {

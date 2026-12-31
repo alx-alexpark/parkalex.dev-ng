@@ -1,6 +1,7 @@
 ---
-layout: ../../layouts/GenericMDPageLayout.astro
+layout: ../../layouts/FunStuffLayout.astro
 title: "Transit Systems I've Been On"
+description: "Every transit system Alex Park has ridden, from the MBTA to the Hong Kong MTR."
 ---
 
 **Houston METRORail** (Houston, TX)

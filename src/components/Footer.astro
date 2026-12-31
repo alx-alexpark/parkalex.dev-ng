@@ -4,7 +4,7 @@ import Socials from "./Socials.astro";
 import childProcess from "child_process";
 
 const currentYear = new Date().getFullYear();
- 
+
 // obtain Git commit hash
 const hash = childProcess
   .execSync("git rev-parse --short HEAD")

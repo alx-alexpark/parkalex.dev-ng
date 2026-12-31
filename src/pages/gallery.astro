@@ -2,34 +2,57 @@
 import Layout from "@layouts/Layout.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
-import { Image } from 'astro:assets';
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import { SITE } from "@config";
+import { galleryAlts } from "../data/galleryAlts";
 
-// Use import.meta.glob to import all images from the gallery directory
-const images = import.meta.glob('../assets/gallery/*.jpg', { eager: true });
+const images = import.meta.glob("../assets/gallery/*.jpg", { eager: true });
 
-const photos = Object.keys(images).map((path) => {
-  const filename = path.split('/').pop();
-  const name = filename.split('.')[0];
-  return {
-    src: images[path].default,
-    alt: name
-  };
-});
+const photos = Object.entries<{ default: ImageMetadata }>(images).map(
+  ([path, image]) => {
+    const name =
+      path
+        .split("/")
+        .pop()
+        ?.replace(/\.jpg$/, "") ?? "";
+    if (!galleryAlts[name]) {
+      throw new Error(`Add alt text for ${name} in src/data/galleryAlts.ts`);
+    }
+    return { src: image.default, alt: galleryAlts[name] };
+  }
+);
 
 photos.sort(() => Math.random() - 0.5);
 ---
 
-<Layout>
-  <Header />
+<Layout
+  title={`Gallery | ${SITE.title}`}
+  description="Photos by Alex Park of trains, cities, circuit boards, and other things."
+>
+  <Header activeNav="fun" />
   <main id="main-content">
     <section id="hero">
-        <h1 class="mr-2">Gallery</h1>
-        <p>A gallery of various photos I have taken. All files are licensed under CC BY-NC. The order of the photos is randomized every time this website is redeployed. If you don't see any photos, it's probably still loading.</p>
+      <h1 class="mr-2">Gallery</h1>
+      <p>
+        A gallery of various photos I have taken. All files are licensed under
+        CC BY-NC. The order of the photos is randomized every time this website
+        is redeployed. If you don't see any photos, it's probably still loading.
+      </p>
     </section>
-    <section id="gallery" class="columns-1 sm:columns-2 w-full mb-10">
-      {photos.map(photo => (
-        <Image src={photo.src} alt={photo.alt} style={{marginBottom: "10px"}} />
-      ))}
+    <section id="gallery" class="mb-10 w-full columns-1 sm:columns-2">
+      {
+        photos.map(photo => (
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            width={800}
+            widths={[400, 800, 1200]}
+            sizes="(min-width: 640px) 364px, calc(100vw - 2rem)"
+            style={{ marginBottom: "10px" }}
+          />
+        ))
+      }
     </section>
   </main>
   <Footer />

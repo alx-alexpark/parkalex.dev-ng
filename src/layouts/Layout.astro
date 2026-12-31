@@ -2,7 +2,7 @@
 import { SITE } from "@config";
 import "@styles/base.css";
 import { ViewTransitions } from "astro:transitions";
-import Analytics from '@vercel/analytics/astro'
+import Analytics from "@vercel/analytics/astro";
 
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 
@@ -53,12 +53,15 @@ const socialImageURL = new URL(
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content={canonicalURL} />
     <meta property="twitter:title" content={title} />
-    {description && <meta property="twitter:description" content={description} />}
+    {
+      description && (
+        <meta property="twitter:description" content={description} />
+      )
+    }
     <meta property="twitter:image" content={socialImageURL} />
 
-
-
-    <meta name="theme-color" content="" />
+    <meta name="theme-color" content="#212737" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     {
       // If PUBLIC_GOOGLE_SITE_VERIFICATION is set in the environment variable,
@@ -74,7 +77,6 @@ const socialImageURL = new URL(
 
     <ViewTransitions />
 
-    <script is:inline src="/toggle-theme.js"></script>
     <Analytics />
   </head>
   <body>

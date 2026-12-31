@@ -4,7 +4,12 @@ import type { CollectionEntry } from "astro:content";
 
 export interface Props {
   href?: string;
-  frontmatter: CollectionEntry<"blog">["data"];
+  frontmatter: Pick<
+    CollectionEntry<"blog">["data"],
+    "title" | "description"
+  > & {
+    pubDatetime?: Date; // projects have no date
+  };
   secHeading?: boolean;
 }
 
@@ -12,7 +17,8 @@ export default function Card({ href, frontmatter, secHeading = true }: Props) {
   const { title, pubDatetime, description } = frontmatter;
 
   const headerProps = {
-    style: { viewTransitionName: slugifyStr(title) },
+    // Only posts: a project can share a title with a post, and names must be unique
+    style: pubDatetime ? { viewTransitionName: slugifyStr(title) } : undefined,
     className: "text-lg font-medium decoration-dashed hover:underline",
   };
 
@@ -28,7 +34,11 @@ export default function Card({ href, frontmatter, secHeading = true }: Props) {
           <h3 {...headerProps}>{title}</h3>
         )}
       </a>
-      <Datetime datetime={pubDatetime} />
+      {pubDatetime ? (
+        <Datetime datetime={pubDatetime} />
+      ) : (
+        <p className="text-sm italic opacity-80">Project</p>
+      )}
       <p>{description}</p>
     </li>
   );

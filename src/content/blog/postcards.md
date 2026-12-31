@@ -27,15 +27,15 @@ You might have noticed that on the back of the postcards, there is a QR code. I 
 
 The page which lets me create postcard tracking links.
 
-![](@assets/blog/postcards/websiteadmin.png)
+![Create a Postcard form with a generated slug and tracking link](@assets/blog/postcards/websiteadmin.png)
 
 The page that people see when they scan the QR code.
 
-![](@assets/blog/postcards/website.png)
+![Page saying You got a postcard from Alex, with an Acknowledge Receipt button](@assets/blog/postcards/website.png)
 
 The notification I get on Slack when somebody presses the "Acknowledge Receipt" button.
 
-![](@assets/blog/postcards/slack.png)
+![Slack message saying the postcard sent to Test with remark siren emoji has arrived](@assets/blog/postcards/slack.png)
 
 ## Aftermath
 

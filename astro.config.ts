@@ -43,6 +43,7 @@ export default defineConfig({
   //   webAnalytics: { enabled: true },
   // }),
   redirects: {
+    "/posts/1": "/posts",
     "/fun": "/funnies",
     "/fun/friends": "/funnies/friends",
   },

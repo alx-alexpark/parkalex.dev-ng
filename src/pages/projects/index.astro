@@ -7,16 +7,20 @@ import Header from "@components/Header.astro";
 import Breadcrumbs from "@components/Breadcrumbs.astro";
 import Footer from "@components/Footer.astro";
 
-const projects = (await getCollection("projects", ({ data }) => !data.draft))
-  .sort((a, b) => a.data.order - b.data.order);
+const projects = (
+  await getCollection("projects", ({ data }) => !data.draft)
+).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<Layout title={`Projects | ${SITE.title}`}>
+<Layout
+  title={`Projects | ${SITE.title}`}
+  description="Hardware and software projects by Alex Park, from a nixie tube clock to a VVVF inverter."
+>
   <Header activeNav="projects" />
   <Breadcrumbs />
   <main id="main-content">
     <section>
-      <h1 class="my-4 text-2xl tracking-wider sm:text-3xl">Projects</h1>
+      <h1 class="mb-4 text-2xl tracking-wider sm:text-3xl">Projects</h1>
       <ul class="mb-28 grid grid-cols-1 gap-6 sm:grid-cols-2">
         {
           projects.map(({ slug, data }) => (
@@ -30,7 +34,9 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
                       width={640}
                       class:list={[
                         "h-full w-full transition-transform duration-300 group-hover:scale-105",
-                        data.imageFit === "contain" ? "object-contain" : "object-cover",
+                        data.imageFit === "contain"
+                          ? "object-contain"
+                          : "object-cover",
                       ]}
                     />
                   ) : (

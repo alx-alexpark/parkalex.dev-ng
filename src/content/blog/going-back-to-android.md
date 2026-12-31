@@ -7,7 +7,7 @@ draft: false
 tags:
   - android
   - cybersecurity
-description: After being an Android user for life, I switched to iPhone for a period of 2~ years. However I switched back to Android and heres why.
+description: After being an Android user for life, I switched to iPhone for a period of 2~ years. However I switched back to Android and here's why.
 ---
 
 The first electronic device I remember using was an Android. So was my first phone, a handed-down Samsung Galaxy S8 with light cracks on the screen. After using that for a few years, I got tired of it, and eventually wanted to switch to iOS. But after using iOS for a few years, I wanted to go back to Android.
