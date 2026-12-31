@@ -19,10 +19,10 @@ const searchList = [
     href: `/posts/${slugify(data)}`,
     pubDatetime: data.pubDatetime,
   })),
-  ...projects.map(({ slug, data }) => ({
+  ...projects.map(({ id, data }) => ({
     title: data.title,
     description: data.description,
-    href: `/projects/${slug}`,
+    href: `/projects/${id}`,
   })),
 ];
 ---

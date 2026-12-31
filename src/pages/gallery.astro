@@ -7,21 +7,22 @@ import { Image } from "astro:assets";
 import { SITE } from "@config";
 import { galleryAlts } from "../data/galleryAlts";
 
-const images = import.meta.glob("../assets/gallery/*.jpg", { eager: true });
-
-const photos = Object.entries<{ default: ImageMetadata }>(images).map(
-  ([path, image]) => {
-    const name =
-      path
-        .split("/")
-        .pop()
-        ?.replace(/\.jpg$/, "") ?? "";
-    if (!galleryAlts[name]) {
-      throw new Error(`Add alt text for ${name} in src/data/galleryAlts.ts`);
-    }
-    return { src: image.default, alt: galleryAlts[name] };
-  }
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/gallery/*.jpg",
+  { eager: true }
 );
+
+const photos = Object.entries(images).map(([path, image]) => {
+  const name =
+    path
+      .split("/")
+      .pop()
+      ?.replace(/\.jpg$/, "") ?? "";
+  if (!galleryAlts[name]) {
+    throw new Error(`Add alt text for ${name} in src/data/galleryAlts.ts`);
+  }
+  return { src: image.default, alt: galleryAlts[name] };
+});
 
 photos.sort(() => Math.random() - 0.5);
 ---

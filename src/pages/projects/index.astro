@@ -9,7 +9,7 @@ import Footer from "@components/Footer.astro";
 
 const projects = (
   await getCollection("projects", ({ data }) => !data.draft)
-).sort((a, b) => a.data.order - b.data.order);
+).sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
 ---
 
 <Layout
@@ -23,9 +23,9 @@ const projects = (
       <h1 class="mb-4 text-2xl tracking-wider sm:text-3xl">Projects</h1>
       <ul class="mb-28 grid grid-cols-1 gap-6 sm:grid-cols-2">
         {
-          projects.map(({ slug, data }) => (
+          projects.map(({ id, data }) => (
             <li>
-              <a href={`/projects/${slug}`} class="project-card group">
+              <a href={`/projects/${id}`} class="project-card group">
                 <div class="aspect-[4/3] overflow-hidden bg-skin-card">
                   {data.image ? (
                     <Image

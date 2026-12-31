@@ -1,47 +1,50 @@
 import { defineConfig } from "astro/config";
-import tailwind from "@astrojs/tailwind";
+import { unified } from "@astrojs/markdown-remark";
 import react from "@astrojs/react";
 import remarkToc from "remark-toc";
 import remarkCollapse from "remark-collapse";
 import sitemap from "@astrojs/sitemap";
 import { SITE } from "./src/config";
-import vercel from "@astrojs/vercel/serverless";
 
 // https://astro.build/config
 export default defineConfig({
   site: SITE.website,
-  integrations: [
-    tailwind({
-      applyBaseStyles: false,
-    }),
-    react(),
-    sitemap(),
-  ],
+  integrations: [react(), sitemap()],
   markdown: {
-    remarkPlugins: [
-      remarkToc,
-      [
-        remarkCollapse,
-        {
-          test: "Table of contents",
-        },
+    processor: unified({
+      remarkPlugins: [
+        remarkToc,
+        [
+          remarkCollapse,
+          {
+            test: "Table of contents",
+          },
+        ],
       ],
-    ],
+    }),
     shikiConfig: {
       theme: "one-dark-pro",
       wrap: true,
     },
   },
+  // Keep the spaces between inline elements (Astro 7 strips them by default)
+  compressHTML: true,
   vite: {
+    build: {
+      // Keeps vendor prefixes for older browsers, using Vite's default targets
+      cssTarget: [
+        "chrome111",
+        "edge111",
+        "firefox114",
+        "safari16.4",
+        "ios16.4",
+      ],
+    },
     optimizeDeps: {
       exclude: ["@resvg/resvg-js"],
     },
   },
   scopedStyleStrategy: "where",
-  // output: "server",
-  // adapter: vercel({
-  //   webAnalytics: { enabled: true },
-  // }),
   redirects: {
     "/posts/1": "/posts",
     "/fun": "/funnies",

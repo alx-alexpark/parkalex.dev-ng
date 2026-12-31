@@ -1,5 +1,5 @@
 ---
-import { type CollectionEntry, getCollection } from "astro:content";
+import { type CollectionEntry, getCollection, render } from "astro:content";
 import { getImage, Image } from "astro:assets";
 import { SITE } from "@config";
 import Layout from "@layouts/Layout.astro";
@@ -14,7 +14,7 @@ export interface Props {
 export async function getStaticPaths() {
   const projects = await getCollection("projects", ({ data }) => !data.draft);
   return projects.map(project => ({
-    params: { slug: project.slug },
+    params: { slug: project.id },
     props: { project },
   }));
 }
@@ -31,7 +31,7 @@ const kicadLinks: { label: string; path: string }[] = [];
 if (github && kicad?.schematic)
   kicadLinks.push({ label: "Schematic", path: kicad.schematic });
 if (github && kicad?.pcb) kicadLinks.push({ label: "PCB", path: kicad.pcb });
-const { Content } = await project.render();
+const { Content } = await render(project);
 
 const ogImage =
   image && (await getImage({ src: image, width: 1200, format: "jpg" }));

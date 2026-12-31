@@ -20,7 +20,14 @@ let tags = getUniqueTags(posts);
   <Header activeNav="tags" />
   <Main pageTitle="Tags" pageDesc="All the tags used in posts.">
     <ul>
-      {tags.map(tag => <Tag name={tag} size="lg" />)}
+      {
+        // The space keeps a gap between the inline tags
+        tags.map(tag => (
+          <>
+            <Tag name={tag} size="lg" />{" "}
+          </>
+        ))
+      }
     </ul>
   </Main>
   <Footer />

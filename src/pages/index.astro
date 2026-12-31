@@ -21,7 +21,8 @@ const socialCount = SOCIALS.filter(social => social.active).length;
 const images = Object.entries<string>(
   import.meta.glob("../assets/images/88x31/*.{png,jpg,jpeg,gif,svg}", {
     eager: true,
-    as: "url",
+    query: "?url",
+    import: "default",
   })
 );
 
