@@ -5,7 +5,7 @@ title: "Contact"
 
 If you wish to contact me, I prefer that you contact me using strong encryption.
 
-**Email**: [`me@parkalex.dev`](mailto:me@parkalex.dev)
+**Email**: <email-gate><noscript>needs JavaScript to unlock, or message me on SimpleX instead</noscript></email-gate>
 
 **PGP**: [`24A3B83FB26AA900`](/keys/gpg) (also available via Web Key Directory)
 

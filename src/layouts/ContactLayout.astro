@@ -26,3 +26,18 @@ const { frontmatter } = Astro.props;
   </main>
   <Footer />
 </Layout>
+
+<script>
+  import "@utils/emailGate";
+</script>
+
+<style is:global>
+  email-gate button {
+    @apply rounded-md border-2 border-skin-accent px-3 py-1 font-semibold
+    text-skin-accent transition-colors hover:bg-skin-accent
+    hover:text-skin-inverted;
+  }
+  email-gate progress {
+    accent-color: rgb(var(--color-accent));
+  }
+</style>
