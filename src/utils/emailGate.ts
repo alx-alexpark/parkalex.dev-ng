@@ -41,7 +41,9 @@ class EmailGate extends HTMLElement {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "focus-outline";
-    button.textContent = "Show email";
+    const label = document.createElement("code");
+    label.textContent = "[click to see email]";
+    button.append(label);
     button.addEventListener("click", () => this.solve(button), { once: true });
     this.replaceChildren(button);
   }
